@@ -1,0 +1,13 @@
+name: PRISM chip governance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  prism-chip-gate:
+    uses: eleva4890/prism-ic/.github/workflows/prism-chip-gate.yml@5db1061321084f5862bb7122379cbf4c510ef144
+    with:
+      engine_repository: eleva4890/prism-ic
+      engine_ref: 5db1061321084f5862bb7122379cbf4c510ef144
+    secrets:
+      PRISM_ENGINE_TOKEN: ${{ secrets.PRISM_ENGINE_TOKEN }}

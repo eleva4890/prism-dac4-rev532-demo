@@ -1,0 +1,31 @@
+.subckt dac4 d0 vdd vgnd d1 d2 d3 ua0
+XMpa0 bar0 d0 vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=2
+XMna0 bar0 d0 vgnd vgnd sky130_fd_pr__nfet_01v8 L=0.15 W=1
+XMpb0 drv0 bar0 vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=8
+XMnb0 drv0 bar0 vgnd vgnd sky130_fd_pr__nfet_01v8 L=0.15 W=4
+XRa0 drv0 mid0 vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XRb0 mid0 tap0 vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XMpa1 bar1 d1 vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=2
+XMna1 bar1 d1 vgnd vgnd sky130_fd_pr__nfet_01v8 L=0.15 W=1
+XMpb1 drv1 bar1 vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=8
+XMnb1 drv1 bar1 vgnd vgnd sky130_fd_pr__nfet_01v8 L=0.15 W=4
+XRa1 drv1 mid1 vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XRb1 mid1 tap1 vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XRs1 tap1 tap0 vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XMpa2 bar2 d2 vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=2
+XMna2 bar2 d2 vgnd vgnd sky130_fd_pr__nfet_01v8 L=0.15 W=1
+XMpb2 drv2 bar2 vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=8
+XMnb2 drv2 bar2 vgnd vgnd sky130_fd_pr__nfet_01v8 L=0.15 W=4
+XRa2 drv2 mid2 vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XRb2 mid2 tap2 vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XRs2 tap2 tap1 vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XMpa3 bar3 d3 vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=2
+XMna3 bar3 d3 vgnd vgnd sky130_fd_pr__nfet_01v8 L=0.15 W=1
+XMpb3 drv3 bar3 vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=8
+XMnb3 drv3 bar3 vgnd vgnd sky130_fd_pr__nfet_01v8 L=0.15 W=4
+XRa3 drv3 mid3 vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XRb3 mid3 ua0 vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XRs3 ua0 tap2 vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XRt0 tap0 term vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+XRt1 term vgnd vgnd sky130_fd_pr__res_high_po_1p41 L=40 W=1.41
+.ends

@@ -1,0 +1,11 @@
+v {xschem version=3.4.4 file_version=1.2}
+K {type=label
+format="* port @lab"
+template="name=p1 lab=pin"
+}
+G {}
+V {}
+S {}
+E {}
+B 5 -1 -1 1 1 {name=p dir=inout}
+T {@lab} 3 -9 0 0 0.18 0.18 {}

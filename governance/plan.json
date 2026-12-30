@@ -1,0 +1,734 @@
+{
+  "abort_policy": {
+    "max_oracle_failures": 2,
+    "physical_impossibility_pct": 30,
+    "stagnation_limit": 3
+  },
+  "atomic_gates": {
+    "W_dac": {
+      "budget_axes": [
+        "area_um2",
+        "idd_ua"
+      ],
+      "check_stages": {
+        "max_abs_error_uv": "pre_sim",
+        "max_hold_change_uv": "pre_sim",
+        "max_path_na": "pre_sim",
+        "max_static_na": "pre_sim",
+        "min_step_uv": "pre_sim"
+      },
+      "corners": [
+        "tt"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "dac4-tt/v1",
+      "required_checks": [
+        "max_abs_error_uv",
+        "max_hold_change_uv",
+        "max_path_na",
+        "max_static_na",
+        "min_step_uv"
+      ],
+      "testbench": "verify/dac4.spice"
+    }
+  },
+  "dag": {
+    "integration_nodes": [
+      "I_top"
+    ],
+    "work_nodes": [
+      "W_dac"
+    ]
+  },
+  "design_contract": {
+    "inspection": {
+      "dependencies": [
+        "dac_n.sym",
+        "dac_p.sym",
+        "dac_r.sym",
+        "dac_pin.sym",
+        "dac_label.sym"
+      ],
+      "gds": "dac4.gds",
+      "node": "I_top",
+      "schematic": "dac4.sch"
+    },
+    "obligations": [
+      {
+        "check": "drc",
+        "criterion": "非空のDAC4を確認。割当枠内、Magic DRC違反0件",
+        "evidence": "drc.json",
+        "id": "POST-drc",
+        "node": "I_top",
+        "owner": "I_top",
+        "scope": "最終DAC4、自チップ内。実装後のみ",
+        "source": "DAC4-HG1",
+        "summary": "最終GDSの面積と設計規則"
+      },
+      {
+        "check": "lvs",
+        "criterion": "7端子、全デバイスの接続、種類と寸法を照合",
+        "evidence": "lvs.json",
+        "id": "POST-lvs",
+        "node": "I_top",
+        "owner": "I_top",
+        "scope": "最終DAC4、自チップ内。実装後のみ",
+        "source": "DAC4-HG1",
+        "summary": "回路とレイアウトの一致"
+      },
+      {
+        "check": "pex_post_sim",
+        "criterion": "抵抗・容量と端子を確認し、同じTT試験の5項目すべて合格",
+        "evidence": "pex_post_sim.json",
+        "id": "POST-pex_post_sim",
+        "node": "I_top",
+        "owner": "I_top",
+        "scope": "最終DAC4、自チップ内。実装後のみ",
+        "source": "DAC4-HG1",
+        "summary": "配線RCを含む出力精度と電流"
+      }
+    ],
+    "probes": {
+      "environment": {
+        "expected": {
+          "monotonic": 1,
+          "observation_count": 36
+        },
+        "expected_valid": true,
+        "input": "verify/fixtures/calibration/environment.json",
+        "sha256": "abe5269f87b3497929ee1c4e39bc13a2ba734162bfe4496f5cdf0945913a5f86"
+      },
+      "feasibility": {
+        "expected": {
+          "ideal_step_uv": 112500,
+          "rail_span_na": 3600000
+        },
+        "expected_valid": true,
+        "input": "verify/fixtures/calibration/feasibility.json",
+        "sha256": "27b49ce3776043a564bbb7a2b517e9c3cb61100d9e6eddc49739e1ad52c2bcb4"
+      },
+      "functional": {
+        "expected": {
+          "full_scale_uv": 1687500,
+          "points": 16,
+          "step_uv": 112500
+        },
+        "expected_valid": true,
+        "input": "verify/fixtures/calibration/functional.json",
+        "sha256": "ca932ef3eccafaf75eb3adbe9867a6ad069e52c0352c604bec14bbfc6c009e4b"
+      }
+    },
+    "qualification": {
+      "DAC4": {
+        "cases": {
+          "bad": {
+            "expected": {
+              "max_abs_error_uv": 3375000,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": -112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 0,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 0
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/bad.json",
+            "sha256": "d480f73a26d53fee304466fcab39fe7d392ead8fc6e4b5de791c19d4cd14e8d5"
+          },
+          "boundary": {
+            "expected": {
+              "max_abs_error_uv": 168750,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/boundary.json",
+            "sha256": "71e5cf5783be458e18b58e40176ad697d2425ff525a8250755d8843636d62b45"
+          },
+          "good": {
+            "expected": {
+              "max_abs_error_uv": 0,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/good.json",
+            "sha256": "b97dd619e4a734c26adf56f943be7d932f8ce4913b9a448266df60f0f696d134"
+          },
+          "max_abs_error_uv_above": {
+            "expected": {
+              "max_abs_error_uv": 168751,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 0,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_abs_error_uv_above.json",
+            "sha256": "0f20d3b660268fca3a95124a94abc92b74638a485f5b9207d9078c28d491db7b"
+          },
+          "max_abs_error_uv_below": {
+            "expected": {
+              "max_abs_error_uv": 168749,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_abs_error_uv_below.json",
+            "sha256": "24570c8bc83634d40b56d0ed49836236c01d6f8c1050c6432c708e2729157499"
+          },
+          "max_abs_error_uv_equal": {
+            "expected": {
+              "max_abs_error_uv": 168750,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_abs_error_uv_equal.json",
+            "sha256": "44958dd506c1625b0e3b44cbba678104fe64c7b29567ec76bd087e5d42b32b09"
+          },
+          "max_hold_change_uv_above": {
+            "expected": {
+              "max_abs_error_uv": 25001,
+              "max_hold_change_uv": 25001,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 87499,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 0,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_hold_change_uv_above.json",
+            "sha256": "c9ad7fe7342ed7f6bc81f93fef91fa310c149797997ffa261fdb830e822c610e"
+          },
+          "max_hold_change_uv_below": {
+            "expected": {
+              "max_abs_error_uv": 24999,
+              "max_hold_change_uv": 24999,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 87501,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_hold_change_uv_below.json",
+            "sha256": "3bca3f0823d41e7209485db1b1b0c059e02f6a6d49b1b84de93f39512a5f8ca3"
+          },
+          "max_hold_change_uv_equal": {
+            "expected": {
+              "max_abs_error_uv": 25000,
+              "max_hold_change_uv": 25000,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 87500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_hold_change_uv_equal.json",
+            "sha256": "0777a6c5af574e4e924a3aaa7db4759afca3f0c0a0a141038ddfe07993173f38"
+          },
+          "max_path_na_above": {
+            "expected": {
+              "max_abs_error_uv": 0,
+              "max_hold_change_uv": 0,
+              "max_path_na": 4000001,
+              "max_static_na": 20000,
+              "min_step_uv": 112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 0,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_path_na_above.json",
+            "sha256": "211b55db1b553f14894277a721532502520cafd3c742d995f041719ea4861cb6"
+          },
+          "max_path_na_below": {
+            "expected": {
+              "max_abs_error_uv": 0,
+              "max_hold_change_uv": 0,
+              "max_path_na": 3999999,
+              "max_static_na": 20000,
+              "min_step_uv": 112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_path_na_below.json",
+            "sha256": "2937d38846aab7b6f9ff3d179ec1f7bfb7ea40113f983f5dd66b5b142b7de8d6"
+          },
+          "max_path_na_equal": {
+            "expected": {
+              "max_abs_error_uv": 0,
+              "max_hold_change_uv": 0,
+              "max_path_na": 4000000,
+              "max_static_na": 20000,
+              "min_step_uv": 112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_path_na_equal.json",
+            "sha256": "f3141ff7e12209ae5c0e9f5c07a450b42a5305f161a0005f8b450ec79185b2a1"
+          },
+          "max_static_na_above": {
+            "expected": {
+              "max_abs_error_uv": 0,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 500001,
+              "min_step_uv": 112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 0,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_static_na_above.json",
+            "sha256": "7216e704f2cfbaca16072490022ec7b307816d3a9bafe48e9c4333c80644ea63"
+          },
+          "max_static_na_below": {
+            "expected": {
+              "max_abs_error_uv": 0,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 499999,
+              "min_step_uv": 112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_static_na_below.json",
+            "sha256": "6f9a0f8771768df655e30a793e0a8c6eaa451672b2f47873acc93547efd51c76"
+          },
+          "max_static_na_equal": {
+            "expected": {
+              "max_abs_error_uv": 0,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 500000,
+              "min_step_uv": 112500,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/max_static_na_equal.json",
+            "sha256": "4082eb51f96497ce9c57b9022ad783ccc0be6be408db2df981be88693adb341e"
+          },
+          "min_step_uv_above": {
+            "expected": {
+              "max_abs_error_uv": 87499,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 25001,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/min_step_uv_above.json",
+            "sha256": "62f69746377c7ee9cb13d7a90145b915ab8a2de7af57b7ee7b30db11488a46b7"
+          },
+          "min_step_uv_below": {
+            "expected": {
+              "max_abs_error_uv": 87501,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 24999,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 0
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/min_step_uv_below.json",
+            "sha256": "7f619d3cb5c3a34d3df119899bc03bfa96141ee57dcb026b95276cc98c091be3"
+          },
+          "min_step_uv_equal": {
+            "expected": {
+              "max_abs_error_uv": 87500,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 25000,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/min_step_uv_equal.json",
+            "sha256": "96aa38d5bd92af9b96be885f9af45d042b8edd73eb03ef87f3f1c54ec498f549"
+          },
+          "missing": {
+            "expected": {
+              "missing": 1
+            },
+            "expected_valid": false,
+            "input": "verify/fixtures/calibration/missing.json",
+            "sha256": "8232dba8c14513513e620b1ccabd0156bf43958034e668b0992c6e5bcaf03836"
+          },
+          "reference": {
+            "expected": {
+              "max_abs_error_uv": 37375,
+              "max_hold_change_uv": 0,
+              "max_path_na": 20,
+              "max_static_na": 20000,
+              "min_step_uv": 110000,
+              "observation_count": 36,
+              "pass_max_abs_error_uv": 1,
+              "pass_max_hold_change_uv": 1,
+              "pass_max_path_na": 1,
+              "pass_max_static_na": 1,
+              "pass_min_step_uv": 1
+            },
+            "expected_valid": true,
+            "input": "verify/fixtures/calibration/reference.json",
+            "sha256": "9b97e2bc808acab8dfac1852026dea07de79566cfbb3b9f5c5a101432cbd80d3"
+          }
+        },
+        "kind": "waveform",
+        "source": "R–2R理想伝達関数、既知の傾き・オフセットと欠測データ"
+      }
+    },
+    "requirements": {
+      "MUST-01": {
+        "calculation": "DAC4 nominal transient / verify/common.py:reduce_samples",
+        "check": "max_abs_error_uv",
+        "conditions": {
+          "TT": {
+            "corner": "tt",
+            "mv": 1800,
+            "temp_c": 27
+          }
+        },
+        "description": "max_abs_error_uv / µV",
+        "direction": "max",
+        "domain": {
+          "corner": [
+            "tt"
+          ],
+          "mv": [
+            1800
+          ],
+          "temp_c": [
+            27
+          ]
+        },
+        "evidence": "dac4.raw",
+        "exclusions": [],
+        "idealizations": [
+          "理想入力源と電源",
+          "回路段階では配線寄生なし。最終確認はPEXで実施"
+        ],
+        "invalid_policy": "欠測・不正波形は無効",
+        "limit_scaled": 168750,
+        "metric": "max_abs_error_uv",
+        "mode": "deterministic",
+        "node": "W_dac",
+        "owner": "W_dac",
+        "qualification_id": "DAC4",
+        "rounding": "最も近い整数 µV・nA（同距離は偶数）",
+        "scale": 1,
+        "stimulus": "0..15, 0, 15 / 50 µs, 1.8 V, 500 Ω, 5 pF, 1 MΩ || 50 pF",
+        "unit": "",
+        "window": "各コード40/48 µs、経路電流は全保存点"
+      },
+      "MUST-02": {
+        "calculation": "DAC4 nominal transient / verify/common.py:reduce_samples",
+        "check": "max_hold_change_uv",
+        "conditions": {
+          "TT": {
+            "corner": "tt",
+            "mv": 1800,
+            "temp_c": 27
+          }
+        },
+        "description": "max_hold_change_uv / µV",
+        "direction": "max",
+        "domain": {
+          "corner": [
+            "tt"
+          ],
+          "mv": [
+            1800
+          ],
+          "temp_c": [
+            27
+          ]
+        },
+        "evidence": "dac4.raw",
+        "exclusions": [],
+        "idealizations": [
+          "理想入力源と電源",
+          "回路段階では配線寄生なし。最終確認はPEXで実施"
+        ],
+        "invalid_policy": "欠測・不正波形は無効",
+        "limit_scaled": 25000,
+        "metric": "max_hold_change_uv",
+        "mode": "deterministic",
+        "node": "W_dac",
+        "owner": "W_dac",
+        "qualification_id": "DAC4",
+        "rounding": "最も近い整数 µV・nA（同距離は偶数）",
+        "scale": 1,
+        "stimulus": "0..15, 0, 15 / 50 µs, 1.8 V, 500 Ω, 5 pF, 1 MΩ || 50 pF",
+        "unit": "",
+        "window": "各コード40/48 µs、経路電流は全保存点"
+      },
+      "MUST-03": {
+        "calculation": "DAC4 nominal transient / verify/common.py:reduce_samples",
+        "check": "max_path_na",
+        "conditions": {
+          "TT": {
+            "corner": "tt",
+            "mv": 1800,
+            "temp_c": 27
+          }
+        },
+        "description": "max_path_na / nA",
+        "direction": "max",
+        "domain": {
+          "corner": [
+            "tt"
+          ],
+          "mv": [
+            1800
+          ],
+          "temp_c": [
+            27
+          ]
+        },
+        "evidence": "dac4.raw",
+        "exclusions": [],
+        "idealizations": [
+          "理想入力源と電源",
+          "回路段階では配線寄生なし。最終確認はPEXで実施"
+        ],
+        "invalid_policy": "欠測・不正波形は無効",
+        "limit_scaled": 4000000,
+        "metric": "max_path_na",
+        "mode": "deterministic",
+        "node": "W_dac",
+        "owner": "W_dac",
+        "qualification_id": "DAC4",
+        "rounding": "最も近い整数 µV・nA（同距離は偶数）",
+        "scale": 1,
+        "stimulus": "0..15, 0, 15 / 50 µs, 1.8 V, 500 Ω, 5 pF, 1 MΩ || 50 pF",
+        "unit": "",
+        "window": "各コード40/48 µs、経路電流は全保存点"
+      },
+      "MUST-04": {
+        "calculation": "DAC4 nominal transient / verify/common.py:reduce_samples",
+        "check": "max_static_na",
+        "conditions": {
+          "TT": {
+            "corner": "tt",
+            "mv": 1800,
+            "temp_c": 27
+          }
+        },
+        "description": "max_static_na / nA",
+        "direction": "max",
+        "domain": {
+          "corner": [
+            "tt"
+          ],
+          "mv": [
+            1800
+          ],
+          "temp_c": [
+            27
+          ]
+        },
+        "evidence": "dac4.raw",
+        "exclusions": [],
+        "idealizations": [
+          "理想入力源と電源",
+          "回路段階では配線寄生なし。最終確認はPEXで実施"
+        ],
+        "invalid_policy": "欠測・不正波形は無効",
+        "limit_scaled": 500000,
+        "metric": "max_static_na",
+        "mode": "deterministic",
+        "node": "W_dac",
+        "owner": "W_dac",
+        "qualification_id": "DAC4",
+        "rounding": "最も近い整数 µV・nA（同距離は偶数）",
+        "scale": 1,
+        "stimulus": "0..15, 0, 15 / 50 µs, 1.8 V, 500 Ω, 5 pF, 1 MΩ || 50 pF",
+        "unit": "",
+        "window": "各コード40/48 µs、経路電流は全保存点"
+      },
+      "MUST-05": {
+        "calculation": "DAC4 nominal transient / verify/common.py:reduce_samples",
+        "check": "min_step_uv",
+        "conditions": {
+          "TT": {
+            "corner": "tt",
+            "mv": 1800,
+            "temp_c": 27
+          }
+        },
+        "description": "min_step_uv / µV",
+        "direction": "min",
+        "domain": {
+          "corner": [
+            "tt"
+          ],
+          "mv": [
+            1800
+          ],
+          "temp_c": [
+            27
+          ]
+        },
+        "evidence": "dac4.raw",
+        "exclusions": [],
+        "idealizations": [
+          "理想入力源と電源",
+          "回路段階では配線寄生なし。最終確認はPEXで実施"
+        ],
+        "invalid_policy": "欠測・不正波形は無効",
+        "limit_scaled": 25000,
+        "metric": "min_step_uv",
+        "mode": "deterministic",
+        "node": "W_dac",
+        "owner": "W_dac",
+        "qualification_id": "DAC4",
+        "rounding": "最も近い整数 µV・nA（同距離は偶数）",
+        "scale": 1,
+        "stimulus": "0..15, 0, 15 / 50 µs, 1.8 V, 500 Ω, 5 pF, 1 MΩ || 50 pF",
+        "unit": "",
+        "window": "各コード40/48 µs、経路電流は全保存点"
+      }
+    },
+    "schema": "prism.design-contract/v1"
+  },
+  "epoch": 1,
+  "integration_gate": {
+    "check_stages": {
+      "drc": "drc",
+      "lvs": "lvs",
+      "pex_post_sim": "pex_post_sim"
+    },
+    "corners": [
+      "tt"
+    ],
+    "node": "I_top",
+    "oracle_cmd": "verify/run_top.py",
+    "recipe": "dac4-physical/v1",
+    "required_checks": [
+      "drc",
+      "lvs",
+      "pex_post_sim"
+    ]
+  },
+  "regret_policy": {
+    "failure_weight": 1000000,
+    "max_defect_risk_ppm": 5000,
+    "min_net_evi": 25,
+    "stale_reverify_weight": 150,
+    "target_gap_weight": 10000
+  },
+  "schema": "prism.development-plan/v1",
+  "subagent_tasks": {
+    "W_dac": {
+      "architect": "R–2Rラダーと駆動段、寄生、撤退条件を検討",
+      "builder": "ビット対応と同一回路の図面・レイアウトを指定範囲内で作成",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "TT過渡の全点と物理検証、不良対照と検査限界を独立に確認",
+      "write_scope": [
+        "workspace/cells/W_dac/design.json",
+        "workspace/cells/W_dac/dac4.gds",
+        "workspace/cells/W_dac/dac4.sch"
+      ]
+    }
+  }
+}

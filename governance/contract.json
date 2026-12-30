@@ -1,0 +1,15 @@
+{
+  "chip_name": "synthetic-dac4-l1",
+  "must": {
+    "W_dac": {
+      "max_abs_error_uv": 168750,
+      "max_hold_change_uv": 25000,
+      "max_path_na": 4000000,
+      "max_static_na": 500000,
+      "min_step_uv": 25000
+    }
+  },
+  "objective": "公開DAC4の公称TT条件で単調性と駆動電流の制限を守り、静止電流を抑える。非製造の合成リハーサル。",
+  "pdk": "sky130A",
+  "schema": "prism.chip-contract/v1"
+}
